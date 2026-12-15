@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitesh AI Assistant</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+h1 { color: #64b5ff; }
+.card {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 15px 0;
+}
+input, button {
+  padding: 13px;
+  border-radius: 8px;
+  border: none;
+  margin: 5px 0;
+}
+input {
+  width: 100%;
+  background: #334155;
+  color: white;
+}
+button {
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+#output {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1> Nitesh AI Assistant </h1>
+<p>Your personal digital assistant.</p>
+
+<div class="card">
+<h3>🤖 Assistant</h3>
+<div id="output">
+Hello Nitesh! Welcome to your personal assistant.
+How can I help you today?
+</div>
+
+<input id="message"
+placeholder="Type your message here...">
+
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<div class="card">
+<h3>📝 My Daily Tasks</h3>
+<input id="task" placeholder="Enter a task">
+<button onclick="addTask()">Add Task</button>
+<ul id="tasks"></ul>
+</div>
+
+<div class="card">
+<h3>🧮 Quick Calculator</h3>
+<input id="a" type="number" placeholder="First number">
+<input id="b" type="number" placeholder="Second number">
+<button onclick="calculate()">Add Numbers</button>
+<p id="answer">Answer will appear here.</p>
+</div>
+
+</div>
+
+<script>
+function sendMessage() {
+  let msg = document.getElementById("message").value;
+  if (!msg.trim()) return;
+
+  document.getElementById("output").innerText =
+    "You: " + msg +
+    "\n\nI'm your assistant. My AI connection will be added in the next development stage.";
+
+  document.getElementById("message").value = "";
+}
+
+function addTask() {
+  let task = document.getElementById("task").value;
+  if (!task.trim()) return;
+
+  let li = document.createElement("li");
+  li.textContent = task;
+  document.getElementById("tasks").appendChild(li);
+
+  document.getElementById("task").value = "";
+}
+
+function calculate() {
+  let a = Number(document.getElementById("a").value);
+  let b = Number(document.getElementById("b").value);
+
+  document.getElementById("answer").innerText =
+    "Answer: " + (a + b);
+}
+</script>
+
+</body>
+</html>
